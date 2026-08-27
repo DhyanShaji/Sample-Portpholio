@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DHYAN | AI & Data Science Engineer</title>
-    <meta name="description" content="Personal portfolio of Dhyan Shaji, an aspiring AI & Data Science Engineer.">
+    <meta name="description" content="Personal portfolio of Dhyan Shaji, an aspiring AI & Data Science Engineer specializing in Machine Learning, Data Analytics, and Intelligent Systems.">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700;900&display=swap"
         rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="data.js"></script>
 </head>
 
 <body>
@@ -26,7 +27,15 @@
 
     <!-- Header Navigation -->
     <header class="navbar">
-        <div class="logo">DHYAN.</div>
+        <div class="logo"><a href="#home">DHYAN.</a></div>
+        <nav class="nav-links" id="nav-links">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#milestones" class="nav-link">Milestones</a>
+            <a href="#achievements" class="nav-link">Achievements</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="mailto:dhyan02007@gmail.com" class="nav-link btn-contact">Contact</a>
+        </nav>
         <div class="nav-right">
             <div class="social-icons">
                 <a href="https://www.linkedin.com/in/dhyan-shaji-43017331a/?skipRedirect=true" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
@@ -34,11 +43,14 @@
                     <img src="linkin.jpg" alt="LinkedIn Profile" style="width: 100%; height: 100%; object-fit: cover;">
                 </a>
             </div>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation">
+                <i data-lucide="menu"></i>
+            </button>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="container">
+    <main class="container" id="home">
 
         <!-- Hero Section -->
         <section class="hero reveal">
@@ -59,7 +71,71 @@
                 <div class="card-actions">
                     <a href="Profile.pdf" target="_blank" class="btn btn-primary">View Resume <i
                             data-lucide="arrow-right"></i></a>
+                    <a href="#skills" class="btn btn-outline">Explore Skills <i data-lucide="sparkles"></i></a>
                 </div>
+            </div>
+        </section>
+
+        <!-- Key Stats Counter Bar -->
+        <section class="stats-section reveal">
+            <div class="glass-card stats-card">
+                <div class="stats-grid" id="stats-counter-bar">
+                    <!-- Stat items dynamically rendered from data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Expertise Section -->
+        <section id="skills" class="section-container reveal">
+            <div class="section-header">
+                <span class="section-tag">Competencies</span>
+                <h2 class="section-title">Skills & Expertise</h2>
+                <p class="section-subtitle">Core technical mastery across Artificial Intelligence, Data Science, Software Engineering, and Modern Ecosystems.</p>
+            </div>
+
+            <!-- Skills Filter Tabs -->
+            <div class="filter-tabs" id="skills-filter-tabs">
+                <button class="filter-btn active" data-category="all">All Skills</button>
+                <button class="filter-btn" data-category="ai_ml">AI & ML</button>
+                <button class="filter-btn" data-category="data_science">Data Science</button>
+                <button class="filter-btn" data-category="software">Software Dev</button>
+                <button class="filter-btn" data-category="tools">Tools & Tech</button>
+            </div>
+
+            <!-- Skills Cards Grid -->
+            <div class="skills-grid" id="skills-grid">
+                <!-- Skill cards dynamically rendered from data.js -->
+            </div>
+        </section>
+
+        <!-- Milestones & Journey Section -->
+        <section id="milestones" class="section-container reveal">
+            <div class="section-header">
+                <span class="section-tag">Trajectory</span>
+                <h2 class="section-title">Milestones & Journey</h2>
+                <p class="section-subtitle">Chronological progression of academic endeavors, key technical benchmarks, and future roadmap.</p>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+                <div class="timeline-items" id="timeline-container">
+                    <!-- Timeline items dynamically rendered from data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements & Recognitions Section -->
+        <section id="achievements" class="section-container reveal">
+            <div class="section-header">
+                <span class="section-tag">Highlights</span>
+                <h2 class="section-title">Achievements & Recognitions</h2>
+                <p class="section-subtitle">Academic benchmarks, featured engineering accomplishments, and honors.</p>
+            </div>
+
+            <!-- Achievements Grid -->
+            <div class="achievements-grid" id="achievements-grid">
+                <!-- Achievement cards dynamically rendered from data.js -->
             </div>
         </section>
 
@@ -87,8 +163,20 @@
         </div>
     </div>
 
+    <!-- Achievement Modal -->
+    <div id="achievement-modal" class="modal">
+        <div class="modal-content glass-card" style="max-width: 500px;">
+            <button id="close-achievement-btn" class="close-btn"><i data-lucide="x"></i></button>
+            <div class="modal-badge-icon" id="modal-achievement-icon"></div>
+            <span class="category-pill" id="modal-achievement-category" style="margin-bottom: 1rem; display: inline-block;"></span>
+            <h2 class="card-title" id="modal-achievement-title" style="font-size: 1.8rem; margin-bottom: 0.5rem; text-align: left;"></h2>
+            <p class="institution-text" id="modal-achievement-org" style="margin-bottom: 1rem; color: #a0a0a0; font-weight: 600;"></p>
+            <p class="card-intro" id="modal-achievement-desc" style="font-size: 1rem; text-align: left; margin-bottom: 1.5rem;"></p>
+        </div>
+    </div>
+
     <!-- Footer Grid -->
-    <footer class="footer">
+    <footer class="footer" id="education">
         <div class="footer-grid">
             <!-- Column 1 -->
             <div class="footer-col reveal">
@@ -100,7 +188,7 @@
                     </li>
                     <li>
                         <strong>St Claret PU College</strong>
-                        <span>Computer Science (2023)</span>
+                        <span>Computer Science (2023 - 2025)</span>
                     </li>
                 </ul>
             </div>
@@ -112,7 +200,8 @@
                     <li>AI Engineering</li>
                     <li>Machine Learning</li>
                     <li>Data Science</li>
-                    <li>Computer Science</li>
+                    <li>Python</li>
+                    <li>Software Dev</li>
                 </ul>
             </div>
 
@@ -120,9 +209,10 @@
             <div class="footer-col reveal reveal-delay-2">
                 <h3 class="footer-heading">Quick Links</h3>
                 <ul class="footer-list link-list">
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Projects</a></li>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#milestones">Milestones</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
                     <li><a href="mailto:dhyan02007@gmail.com">Contact</a></li>
                     <li><a href="https://www.linkedin.com/in/dhyan-shaji-43017331a" target="_blank">LinkedIn Profile</a>
                     </li>
@@ -132,13 +222,13 @@
 
         <!-- Bottom Row -->
         <div class="footer-bottom">
-            <p>&copy; 2024 Dhyan Shaji. All rights reserved.</p>
+            <p>&copy; 2026 Dhyan Shaji. All rights reserved.</p>
             <div class="social-icons">
                 <a href="https://www.linkedin.com/in/dhyan-shaji-43017331a" target="_blank" aria-label="LinkedIn"
                     style="padding: 0; overflow: hidden;">
                     <img src="linkin.jpg" alt="LinkedIn Profile" style="width: 100%; height: 100%; object-fit: cover;">
                 </a>
-                <a href="#" target="_blank" aria-label="GitHub"><i data-lucide="github"></i></a>
+                <a href="https://github.com/DhyanShaji" target="_blank" aria-label="GitHub"><i data-lucide="github"></i></a>
                 <a href="#" target="_blank" aria-label="Twitter"><i data-lucide="twitter"></i></a>
             </div>
         </div>
@@ -152,4 +242,4 @@
     <script src="antigravity.js"></script>
 </body>
 
-</html>
+</html>
