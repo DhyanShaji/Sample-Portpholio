@@ -1,0 +1,14 @@
+{
+  "name": "sample-portpholio",
+  "version": "1.0.0",
+  "description": "Personal portfolio of Dhyan Shaji, an aspiring AI & Data Science Engineer",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve .",
+    "serve": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

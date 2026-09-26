@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================================================== */
     const statsContainer = document.getElementById('stats-counter-bar');
     const skillsGrid = document.getElementById('skills-grid');
+    const projectsGrid = document.getElementById('projects-grid');
     const timelineContainer = document.getElementById('timeline-container');
     const achievementsGrid = document.getElementById('achievements-grid');
 
@@ -117,9 +118,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Render Projects
+    function renderProjects() {
+        if (!projectsGrid || !portfolioData || !portfolioData.projects) return;
+        projectsGrid.innerHTML = portfolioData.projects.map(project => `
+            <div class="project-card">
+                <div>
+                    <div class="project-header">
+                        <div class="project-icon"><i data-lucide="${project.icon}"></i></div>
+                        <span class="category-pill">${project.category}</span>
+                    </div>
+                    <h3 class="project-title">${project.title}</h3>
+                    <p class="project-desc">${project.description}</p>
+                    <div class="project-tags">
+                        ${project.highlights.map(h => `<span class="highlight-pill">${h}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="project-footer">
+                    <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn-github">
+                        <i data-lucide="github"></i> View Repository <i data-lucide="arrow-up-right" style="width:14px; height:14px;"></i>
+                    </a>
+                </div>
+            </div>
+        `).join('');
+
+        if (window.lucide) lucide.createIcons();
+    }
+
     // Initialize all data views
     renderStats();
     renderSkills('all');
+    renderProjects();
     renderTimeline();
     renderAchievements();
 
@@ -224,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cursorOutline = document.querySelector('[data-cursor-outline]');
 
     const typeWriterTitle = document.getElementById('typewriter-title');
-    const textToType = "Building the AI & Data systems of the future, today.";
+    const textToType = "Artificial Intelligence & Data Science Student at REVA University.";
     let isTyping = false;
 
     document.addEventListener('mousemove', (e) => {
