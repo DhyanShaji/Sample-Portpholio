@@ -35,11 +35,11 @@
             <a href="#milestones" class="nav-link">Milestones</a>
             <a href="#achievements" class="nav-link">Achievements</a>
             <a href="#education" class="nav-link">Education</a>
-            <a href="mailto:dhyan02007@gmail.com" class="nav-link btn-contact">Contact</a>
+            <a href="#contact" class="nav-link btn-contact" id="open-contact-btn" aria-label="Contact Options">Contact</a>
         </nav>
         <div class="nav-right">
             <div class="social-icons">
-                <a href="https://www.linkedin.com/in/dhyan-shaji-43017331a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                <a href="https://www.linkedin.com/in/dhyan-shaji-43017331/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
                     style="padding: 0; overflow: hidden;">
                     <img src="linkin.jpg" alt="LinkedIn Profile" style="width: 100%; height: 100%; object-fit: cover;">
                 </a>
@@ -189,6 +189,59 @@
         </div>
     </div>
 
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal" role="dialog" aria-labelledby="contact-modal-title" aria-modal="true">
+        <div class="modal-content glass-card contact-modal-card">
+            <button id="close-contact-btn" class="close-btn" aria-label="Close Contact Modal"><i data-lucide="x"></i></button>
+            <h2 class="card-title" id="contact-modal-title" style="font-size: 2rem; margin-bottom: 0.5rem;">Get In Touch</h2>
+            <p class="card-intro" style="font-size: 0.95rem; margin-bottom: 2rem;">Choose your preferred platform to connect or reach out directly.</p>
+
+            <div class="contact-options-grid">
+                <a href="https://www.linkedin.com/in/dhyan-shaji-43017331/" target="_blank" rel="noopener noreferrer" class="contact-option-card contact-linkedin" aria-label="LinkedIn Profile">
+                    <div class="contact-icon-box">
+                        <i data-lucide="linkedin"></i>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">LinkedIn</span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="contact-arrow"></i>
+                </a>
+
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-option-card contact-github" aria-label="GitHub Profile">
+                    <div class="contact-icon-box">
+                        <i data-lucide="github"></i>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">GitHub</span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="contact-arrow"></i>
+                </a>
+
+                <a href="https://www.reddit.com/" target="_blank" rel="noopener noreferrer" class="contact-option-card contact-reddit" aria-label="Reddit Profile">
+                    <div class="contact-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.562-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-4.566 3.875a.36.36 0 0 0-.251.104.364.364 0 0 0 0 .515c.677.677 1.83.896 2.067.896.236 0 1.39-.219 2.067-.896a.364.364 0 0 0 0-.515.36.36 0 0 0-.515 0c-.416.417-1.187.57-1.552.57-.365 0-1.136-.153-1.552-.57a.36.36 0 0 0-.264-.104z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">Reddit</span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="contact-arrow"></i>
+                </a>
+
+                <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" class="contact-option-card contact-gmail" aria-label="Open Gmail">
+                    <div class="contact-icon-box">
+                        <i data-lucide="mail"></i>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">Gmail</span>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="contact-arrow"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer Grid -->
     <footer class="footer" id="education">
         <div class="footer-grid">
@@ -228,8 +281,8 @@
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#milestones">Milestones</a></li>
                     <li><a href="#achievements">Achievements</a></li>
-                    <li><a href="mailto:dhyan02007@gmail.com">Contact</a></li>
-                    <li><a href="https://www.linkedin.com/in/dhyan-shaji-43017331a" target="_blank">LinkedIn Profile</a>
+                    <li><a href="#contact" class="footer-contact-link">Contact</a></li>
+                    <li><a href="https://www.linkedin.com/in/dhyan-shaji-43017331/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
                     </li>
                 </ul>
             </div>
@@ -239,7 +292,7 @@
         <div class="footer-bottom">
             <p>&copy; 2026 Dhyan Shaji. All rights reserved.</p>
             <div class="social-icons">
-                <a href="https://www.linkedin.com/in/dhyan-shaji-43017331a" target="_blank" aria-label="LinkedIn"
+                <a href="https://www.linkedin.com/in/dhyan-shaji-43017331/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
                     style="padding: 0; overflow: hidden;">
                     <img src="linkin.jpg" alt="LinkedIn Profile" style="width: 100%; height: 100%; object-fit: cover;">
                 </a>

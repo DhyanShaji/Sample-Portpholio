@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Custom Cursor Hover States
     document.addEventListener('mouseover', (e) => {
-        if (e.target.closest('a, button, .filter-btn, .skill-card, .timeline-card, .achievement-card')) {
+        if (e.target.closest('a, button, .filter-btn, .skill-card, .timeline-card, .achievement-card, .contact-option-card')) {
             if (cursorOutline) {
                 cursorOutline.style.width = '60px';
                 cursorOutline.style.height = '60px';
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('mouseout', (e) => {
-        if (e.target.closest('a, button, .filter-btn, .skill-card, .timeline-card, .achievement-card')) {
+        if (e.target.closest('a, button, .filter-btn, .skill-card, .timeline-card, .achievement-card, .contact-option-card')) {
             if (cursorOutline) {
                 cursorOutline.style.width = '40px';
                 cursorOutline.style.height = '40px';
@@ -342,6 +342,48 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    /* Contact Modal Logic */
+    const contactModal = document.getElementById('contact-modal');
+    const closeContactBtn = document.getElementById('close-contact-btn');
+    const contactTriggers = document.querySelectorAll('.btn-contact, a[href="#contact"], .footer-contact-link');
+
+    function openContactModal() {
+        if (!contactModal) return;
+        if (window.lucide) lucide.createIcons();
+        contactModal.classList.add('open');
+    }
+
+    function closeContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.remove('open');
+    }
+
+    contactTriggers.forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            openContactModal();
+        });
+    });
+
+    if (closeContactBtn && contactModal) {
+        closeContactBtn.addEventListener('click', closeContactModal);
+
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                closeContactModal();
+            }
+        });
+    }
+
+    // Global Modal Escape Key Listener
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (contactModal && contactModal.classList.contains('open')) closeContactModal();
+            if (loginModal && loginModal.classList.contains('open')) loginModal.classList.remove('open');
+            if (achievementModal && achievementModal.classList.contains('open')) achievementModal.classList.remove('open');
+        }
+    });
 
     /* Scroll Reveal & Typing Observer */
     const revealElements = document.querySelectorAll('.reveal');

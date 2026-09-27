@@ -1375,4 +1375,122 @@ ul {
     }
 }
 
+/* ==========================================================================
+   Contact Modal Styling
+   ========================================================================== */
+.contact-modal-card {
+    max-width: 520px;
+    width: 90%;
+    padding: 3rem 2.5rem;
+}
+
+.contact-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.contact-option-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-option-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.contact-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+}
+
+.contact-option-card:hover .contact-icon-box {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-label {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.contact-sublabel {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 0.2rem;
+}
+
+.contact-arrow {
+    width: 16px;
+    height: 16px;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.contact-option-card:hover .contact-arrow {
+    color: var(--text-primary);
+    transform: translate(2px, -2px);
+}
+
+.contact-linkedin:hover {
+    border-color: rgba(10, 102, 194, 0.4);
+}
+
+.contact-github:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.contact-reddit:hover {
+    border-color: rgba(255, 69, 0, 0.4);
+}
+
+.contact-gmail:hover {
+    border-color: rgba(234, 67, 53, 0.4);
+}
+
+@media (max-width: 600px) {
+    .contact-options-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-modal-card {
+        padding: 2rem 1.5rem;
+    }
+}
+
+
 
